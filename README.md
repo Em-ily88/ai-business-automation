@@ -38,7 +38,7 @@ flowchart TD
 
 The screenshot below shows the Scout AI agent workflow configured in my local n8n environment.
 
-![Scout AI Agent Workflow](scout-workflow.png)
+![Scout AI Agent Workflow](scout-workflow.png.png)
 
 ## 🔍 Research Areas
 
