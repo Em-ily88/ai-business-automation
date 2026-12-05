@@ -1,119 +1,131 @@
 
 # 🤖 AI Business Automation
 
+### Debos Sovereign Enterprises
+*Her Strength. Our Legacy.*
+
+![Version](https://img.shields.io/badge/Version-1.1-blue)
+![Status](https://img.shields.io/badge/Status-In%20Development-orange)
+![AI Agents](https://img.shields.io/badge/AI%20Agents-8-green)
+
 ## 📌 Project Overview
 
-A hands-on personal project exploring AI agents, automated business research, and workflow automation using low-cost technology.
+An independently developed multi-agent AI automation system designed to research, evaluate, and develop online business opportunities through automated workflows, API integrations, and structured reporting.
 
 **Started:** November 30, 2026  
+**Version:** 1.1  
 **Status:** In Development
 
-## 🤖 Meet Scout
+## 🤖 AI Agent Team
 
-Scout is an AI Business Research Analyst designed to research and evaluate online business opportunities.
+| Agent | Role |
+|---|---|
+| Scout | Business Research Analyst |
+| Atlas | Business Strategist |
+| Athena | Product Developer |
+| Apollo | Marketing Specialist |
+| Hermes | Sales Agent |
+| Midas | Financial Analyst |
+| Argus | Quality Control Analyst |
+| Zeus | Operations Manager |
 
-The goal is to reduce manual research and organize business opportunities through automated workflows.
+Each agent performs a specialized task, saves its findings to Google Sheets, and automatically passes its report to the next agent.
 
-## 🛠️ Tools & Technologies
+## 🛠️ Technologies
 
 - n8n
 - Node.js
-- Google Gemini
+- Google Gemini API
 - Tavily Search API
 - Google Sheets
 - Google Cloud OAuth 2.0
+- JSON
+- GitHub
 - Windows 11
 
-## 📊 Workflow Architecture
+## 📊 System Architecture
 
 ```mermaid
 flowchart TD
-    A[Daily Schedule Trigger] --> B[Scout AI Agent]
-    C[Google Gemini] --> B
-    D[Tavily Web Search] --> B
-    B --> E[Google Sheets]
+    A[Daily Schedule Trigger] --> B[Scout - Research]
+    B --> C[Atlas - Strategy]
+    C --> D[Athena - Products]
+    D --> E[Apollo - Marketing]
+    E --> F[Hermes - Sales]
+    F --> G[Midas - Finance]
+    G --> H[Argus - Quality Control]
+    H --> I[Zeus - Operations]
+    I --> J[Human Review and Approval]
 ```
 
-## 📸 Actual n8n Workflow
+## ⚙️ Key Features
 
-The screenshot below shows the Scout AI agent workflow configured in my local n8n environment.
+- Eight interconnected AI agents
+- Automated daily workflow execution
+- Real-time web research capabilities
+- Centralized Google Sheets reporting
+- Automated agent-to-agent data transfer
+- Quality decision validation
+- API usage and cost management
+- Human approval safeguards
+- Versioned workflow backups
+
+## 🔐 Security & Quality Control
+
+- Credentials managed securely through n8n.
+- OAuth 2.0 authentication for Google services.
+- Sensitive information excluded from public documentation.
+- Missing or invalid quality decisions default to NEEDS REVISION.
+- Human approval required for purchases, payments, and product launches.
+- AI-generated reports require human verification.
+
+## 📸 Original Scout Workflow
 
 ![Scout AI Agent Workflow](scout-workflow.png.png)
 
-## 🔍 Research Areas
+The project has expanded from a single research agent into an eight-agent automated business planning system.
 
-- Dropshipping
-- Digital products
-- Affiliate marketing
-- Faceless content creation
-- AI automation services
+## 📚 Technical Skills Demonstrated
 
-## ⚙️ How It Works
+- AI agent development and orchestration
+- Workflow automation
+- API integration and authentication
+- JSON data transformation
+- Prompt engineering
+- Error handling and troubleshooting
+- System integration testing
+- Credential management
+- Technical documentation
+- GitHub version control
 
-1. A scheduled trigger initiates the workflow.
-2. Scout receives business research instructions.
-3. Google Gemini processes the instructions.
-4. Tavily provides web search capabilities.
-5. Research results are sent to Google Sheets.
-6. Reports are stored for review and analysis.
+## 🚀 Development Roadmap
 
-## ✅ Completed Milestones
-
-- [x] Installed and configured n8n locally
-- [x] Connected Google Gemini
-- [x] Configured Tavily search integration
-- [x] Configured Google OAuth authentication
-- [x] Connected Google Sheets
-- [x] Created Scout AI Agent
-- [x] Successfully tested report generation
-- [x] Published scheduled workflow
-- [x] Created GitHub project repository
-- [x] Documented workflow architecture
-- [x] Uploaded workflow screenshot
-
-## 🔐 Security Practices
-
-- API keys and credentials are not published.
-- Authentication is managed through n8n.
-- OAuth 2.0 is used for Google integration.
-- Sensitive information is excluded from documentation.
+- [x] Configure local n8n environment
+- [x] Integrate external APIs
+- [x] Develop eight specialized AI agents
+- [x] Connect automated workflows
+- [x] Implement centralized reporting
+- [x] Implement quality decision validation
+- [x] Complete initial end-to-end testing
+- [x] Create workflow backups
+- [ ] Verify scheduled execution reliability
+- [ ] Develop first business product
+- [ ] Implement marketing and sales strategies
+- [ ] Explore cloud deployment
 
 ## ⚠️ Current Limitations
 
-- The local computer and n8n must remain running.
-- Automated scheduled execution requires further testing.
-- Search tool execution requires further validation.
-- AI-generated research requires human review.
+The system requires a running local n8n environment and is subject to API rate limits. AI-generated recommendations require human review. Production reliability and commercial performance have not yet been established.
 
-## 📚 Skills & Learning Experience
+## 📂 Documentation
 
-Through this project, I am developing practical experience in:
-
-- AI agent configuration
-- Workflow automation
-- API integrations
-- OAuth authentication
-- Technical troubleshooting
-- GitHub documentation
-- Business process automation
-- Credential management
-
-## 🚀 Future Development
-
-- [ ] Export and document workflow configuration
-- [ ] Create installation and setup guide
-- [ ] Create troubleshooting and learning log
-- [ ] Build additional specialized AI agents
-- [ ] Develop multi-agent workflows
-- [ ] Improve research accuracy
-- [ ] Explore cloud deployment
-- [ ] Automate additional business processes
+Additional development notes and troubleshooting records are available in the [documentation folder](documentation/).
 
 ## 🎓 About the Developer
 
-I am a Rowan University graduate with a bachelor's degree in Computing & Informatics and a minor in Cybersecurity.
+Rowan University graduate with a Bachelor of Science in Computing & Informatics and a minor in Cybersecurity.
 
-This project is part of my independent learning journey to strengthen my technical skills and gain practical experience with artificial intelligence, automation, and cybersecurity.
+This independent project demonstrates my practical experience with artificial intelligence, automation, API integration, and cybersecurity while developing technology solutions for real-world business applications.
 
 ---
 
