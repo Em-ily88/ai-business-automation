@@ -85,6 +85,24 @@ flowchart TD
 
 The project has expanded from a single research agent into an eight-agent automated business planning system.
 
+## 📱 First Product — DSE GigProfit Pro
+
+*Know Your Miles. Know Your Money.*
+
+A mobile-friendly gig-driver financial management web application developed from the business planning initiative.
+
+**Product version:** V1.5 — private prototype
+
+- Delivery earnings, mileage and expense tracking
+- Delivery offer profitability calculator
+- Financial performance, platform earnings and daily trends
+- Weekly and monthly profit goals
+- Responsive HTML/CSS interface with JavaScript and Google Apps Script backend
+
+The AI automation system remains at V1.1; GigProfit Pro has its own release history. Initial scheduled automation execution succeeded, but long-term reliability remains unverified. Customer accounts, per-user data isolation and production security testing are planned before commercial launch.
+
+[Read the GigProfit Pro development log](documentation/gigprofit-pro-development-log.md).
+
 ## 📚 Technical Skills Demonstrated
 
 - AI agent development and orchestration
@@ -97,6 +115,9 @@ The project has expanded from a single research agent into an eight-agent automa
 - Credential management
 - Technical documentation
 - GitHub version control
+- Full-stack web application prototyping
+- JavaScript, HTML, CSS and Google Apps Script
+- Financial data modeling and responsive interface development
 
 ## 🚀 Development Roadmap
 
@@ -109,7 +130,9 @@ The project has expanded from a single research agent into an eight-agent automa
 - [x] Complete initial end-to-end testing
 - [x] Create workflow backups
 - [ ] Verify scheduled execution reliability
-- [ ] Develop first business product
+- [x] Develop first business product prototype
+- [ ] Implement customer authentication and data isolation
+- [ ] Complete product beta and commercial readiness testing
 - [ ] Implement marketing and sales strategies
 - [ ] Explore cloud deployment
 
