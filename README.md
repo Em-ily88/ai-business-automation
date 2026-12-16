@@ -99,9 +99,44 @@ A mobile-friendly gig-driver financial management web application developed from
 - Weekly and monthly profit goals
 - Responsive HTML/CSS interface with JavaScript and Google Apps Script backend
 
-The AI automation system remains at V1.1; GigProfit Pro has its own release history. Initial scheduled automation execution succeeded, but long-term reliability remains unverified. Customer accounts, per-user data isolation and production security testing are planned before commercial launch.
+The original scheduled AI automation baseline remains V1.1; GigProfit Pro has its own release history. Initial scheduled automation execution succeeded, but long-term reliability remains unverified. Customer accounts, per-user data isolation and production security testing are planned before commercial launch.
 
 [Read the GigProfit Pro development log](documentation/gigprofit-pro-development-log.md).
+
+## December 16, 2026 — Human-approved task orchestration
+
+A separate, manually triggered test workflow now coordinates task-specific research and quality review alongside the original scheduled pipeline.
+
+```mermaid
+flowchart TD
+    Z[Zeus: propose tasks] --> T[Google Sheets task tracker]
+    T --> H[Owner approval]
+    H --> D[Manual test dispatcher]
+    D --> S[Scout: assigned research]
+    S --> A[Argus: quality review]
+    A --> R[Save report, review and final status]
+    R --> H2[Owner review or revision]
+```
+
+### Verified milestones
+
+- Structured task records with unique identifiers, agent assignments, priorities, dependencies, approval fields and timestamps.
+- Read-only owner approval filtering and rejection of empty Scout assignments.
+- End-to-end simulated Scout-to-Argus dispatch with task identity preserved.
+- Google Sheets update nodes configured for targeted status and result writes.
+- Final status and both reports persisted for one approved test task; the other five task records remained unchanged.
+- Sequential duplicate execution rejected before agent calls or spreadsheet writes.
+
+The saved quality decision was NEEDS REVISION: the research lacked five specific competitors and direct source links. This demonstrates successful orchestration, not verified market research.
+
+### Next steps and limitations
+
+- Implement a bounded revision loop with preserved revision history.
+- Add concurrent-execution protection, error recovery and intermediate status verification.
+- Strengthen source verification and quality criteria.
+- Integrate remaining agents into task-specific dispatch and build a visual command center.
+
+The new workflows remain unpublished test prototypes. No autonomous spending, publishing or commercial launch is authorized. No credentials, internal workflow identifiers or private spreadsheet data are included in this update.
 
 ## 📚 Technical Skills Demonstrated
 
