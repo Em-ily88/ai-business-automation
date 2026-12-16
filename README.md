@@ -129,12 +129,40 @@ flowchart TD
 
 The saved quality decision was NEEDS REVISION: the research lacked five specific competitors and direct source links. This demonstrates successful orchestration, not verified market research.
 
+### Bounded revision loop and permanent audit history
+
+A separate manual revision dispatcher retrieves an eligible owner-approved task and passes the previous report and Argus feedback to Scout. Argus reviews the revised deliverable. A second revision is allowed only after NEEDS REVISION; PASS or FAIL stops the loop. After two attempts, control returns to the owner.
+
+```mermaid
+flowchart TD
+    T[Eligible saved task] --> G[Check existing revision history]
+    G -->|Already exists| O[Stop for owner review]
+    G -->|No history| S[Scout revision 1]
+    S --> A[Argus review 1]
+    A -->|NEEDS REVISION| S2[Scout revision 2]
+    S2 --> A2[Argus review 2]
+    A -->|PASS or FAIL| H[Save revision history]
+    A2 --> H
+    H --> O
+```
+
+**Test evidence (December 16, 2026):**
+
+- Live first-revision test returned PASS and skipped the second attempt.
+- A deterministic mock test of the two-attempt limit succeeded, as reported by the operator.
+- A subsequent live storage test reached two revisions, both marked NEEDS REVISION, and saved the original report and both revisions in a separate Google Sheets history tab.
+- Spreadsheet readback confirmed three distinct revision IDs, research reports, quality feedback, timestamps, execution identifiers and pending owner approval.
+- A sequential rerun stopped at the duplicate guard before agent calls or writes. Spreadsheet readback confirmed exactly three records with unchanged identifiers and timestamps.
+
+These results demonstrate bounded orchestration and persistence, not independently verified research accuracy or production readiness. The original task tracker result is retained separately. The test workflows remain unpublished.
+
 ### Next steps and limitations
 
-- Implement a bounded revision loop with preserved revision history.
+- Add recovery for interrupted or partially saved revision runs.
 - Add concurrent-execution protection, error recovery and intermediate status verification.
 - Strengthen source verification and quality criteria.
 - Integrate remaining agents into task-specific dispatch and build a visual command center.
+- Plan Vulcan (AI Software Engineer) and Calliope (Digital Content Creator) as future agents; neither is implemented yet.
 
 The new workflows remain unpublished test prototypes. No autonomous spending, publishing or commercial launch is authorized. No credentials, internal workflow identifiers or private spreadsheet data are included in this update.
 
@@ -163,6 +191,9 @@ The new workflows remain unpublished test prototypes. No autonomous spending, pu
 - [x] Implement centralized reporting
 - [x] Implement quality decision validation
 - [x] Complete initial end-to-end testing
+- [x] Test bounded revision loop and permanent revision history
+- [x] Verify sequential duplicate protection
+- [ ] Implement concurrent execution protection and recovery
 - [x] Create workflow backups
 - [ ] Verify scheduled execution reliability
 - [x] Develop first business product prototype
