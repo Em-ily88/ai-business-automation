@@ -4,17 +4,18 @@
 ### Debos Sovereign Enterprises
 *Her Strength. Our Legacy.*
 
-![Version](https://img.shields.io/badge/Version-1.1-blue)
+![Planning baseline](https://img.shields.io/badge/Planning%20baseline-1.1-blue)
 ![Status](https://img.shields.io/badge/Status-In%20Development-orange)
-![AI Agents](https://img.shields.io/badge/AI%20Agents-8-green)
+![AI Agents](https://img.shields.io/badge/AI%20Agents-10-green)
 
 ## 📌 Project Overview
 
 An independently developed multi-agent AI automation system designed to research, evaluate, and develop online business opportunities through automated workflows, API integrations, and structured reporting.
 
 **Started:** November 30, 2026  
-**Version:** 1.1  
-**Status:** In Development
+**Original planning baseline:** 1.1  
+**Current development milestone:** Step 91 — Operations Pilot  
+**Status:** In Development — internal testing
 
 ## 🤖 AI Agent Team
 
@@ -23,18 +24,23 @@ An independently developed multi-agent AI automation system designed to research
 | Scout | Business Research Analyst |
 | Atlas | Business Strategist |
 | Athena | Product Developer |
+| Calliope | Digital Content Creator |
+| Vulcan | AI Software Engineer |
 | Apollo | Marketing Specialist |
 | Hermes | Sales Agent |
 | Midas | Financial Analyst |
 | Argus | Quality Control Analyst |
 | Zeus | Operations Manager |
 
-Each agent performs a specialized task, saves its findings to Google Sheets, and automatically passes its report to the next agent.
+The original eight-agent planning pipeline is complemented by a ten-role internal coordination workflow. Agent reports are handed between workflow stages; test task records and selected results are tracked in Google Sheets. New product and operations workflows enforce separate owner-approval boundaries.
 
 ## 🛠️ Technologies
 
 - n8n
 - Node.js
+- Python (local PDF engines and operations controllers)
+- SQLite (local operations state)
+- ReportLab and pypdf (PDF creation and validation)
 - Google Gemini API
 - Tavily Search API
 - Google Sheets
@@ -43,7 +49,7 @@ Each agent performs a specialized task, saves its findings to Google Sheets, and
 - GitHub
 - Windows 11
 
-## 📊 System Architecture
+## 📊 Original Scheduled Planning Architecture (V1.1)
 
 ```mermaid
 flowchart TD
@@ -60,8 +66,8 @@ flowchart TD
 
 ## ⚙️ Key Features
 
-- Eight interconnected AI agents
-- Automated daily workflow execution
+- Ten specialized AI roles (including the original eight-agent planning pipeline)
+- Original scheduled planning pipeline and a separate read-only hourly operations pilot
 - Real-time web research capabilities
 - Centralized Google Sheets reporting
 - Automated agent-to-agent data transfer
@@ -83,7 +89,7 @@ flowchart TD
 
 ![Scout AI Agent Workflow](scout-workflow.png.png)
 
-The project has expanded from a single research agent into an eight-agent automated business planning system.
+The project expanded from a single research agent into an eight-agent planning system, and subsequently into a ten-role internal coordination test.
 
 ## 📱 First Product — DSE GigProfit Pro
 
@@ -156,15 +162,67 @@ flowchart TD
 
 These results demonstrate bounded orchestration and persistence, not independently verified research accuracy or production readiness. The original task tracker result is retained separately. The test workflows remain unpublished.
 
-### Next steps and limitations
+### Next steps and limitations (as of December 16)
 
 - Add recovery for interrupted or partially saved revision runs.
 - Add concurrent-execution protection, error recovery and intermediate status verification.
 - Strengthen source verification and quality criteria.
 - Integrate remaining agents into task-specific dispatch and build a visual command center.
-- Plan Vulcan (AI Software Engineer) and Calliope (Digital Content Creator) as future agents; neither is implemented yet.
+- At that point, Vulcan (AI Software Engineer) and Calliope (Digital Content Creator) were planned additions; see the December 17 coordination milestone below.
 
-The new workflows remain unpublished test prototypes. No autonomous spending, publishing or commercial launch is authorized. No credentials, internal workflow identifiers or private spreadsheet data are included in this update.
+At that milestone, the new task-dispatch workflows remained unpublished test prototypes. No autonomous spending, product publishing or commercial launch was authorized. No credentials, internal workflow identifiers or private spreadsheet data are included in this update.
+
+## December 17, 2026 — Secure digital product production and Operations Pilot (through Step 91)
+
+### Digital Budget Planner: versioned PDF production
+
+A six-page internal-test budget planner was produced by a local Python PDF engine with a separate owner-review step. The V3 and V4 builds use content hashes to bind approval to the reviewed draft and PDF hashes to identify generated artifacts. V4 adds fillable PDF form fields and printable worksheets; calculations are manual by design.
+
+- V3: successful internal PDF generation, file validation, Google Sheets registry synchronization and idempotent rerun (no duplicate registry update or PDF).
+- V4: separate versioned test artifact; content, PDF and form validation reported PASS by the internal engine/workflows. V3 records were preserved.
+- Owner-reported sample entry/save/reopen tests on Windows, iPhone and Mac, with visual evidence of field entry on Windows and iPhone. A physical print test was reported successful; a first-page photo showed readable content with low-ink limitations.
+- Full color print quality, comprehensive field-by-field testing and independently documented Mac persistence remain unverified. The final review remains NEEDS REVISION; internal test approval is **not** commercial release approval.
+
+### Ten-role coordination and quality checkpoints
+
+A full-team internal planning workflow completed ten checkpoints in sequence: Scout, Atlas, Athena, Calliope, Vulcan, Apollo, Hermes, Midas, Argus and Zeus. A follow-up evidence review by Argus and Zeus also completed. Both returned corrective planning for owner review; neither authorized dispatch, spending or release.
+
+### Local Operations Pilot
+
+A Python controller and SQLite state store reconcile a read-only Google Sheets task snapshot with a local operations dashboard. The hourly n8n monitoring workflow is distinct from agent execution.
+
+```mermaid
+flowchart TD
+    M[Manual test] --> G[Scan gate]
+    H[Hourly trigger] --> G
+    G -->|Allowed| S[Read task tracker]
+    G -->|Denied| X[Record skipped scan]
+    S --> V[Validate snapshot]
+    V -->|Valid| R[Reconcile local task routes]
+    V -->|Invalid or failed| E[Record scan failure]
+    R --> D[Local operations dashboard]
+    D --> O[Owner review]
+```
+
+**Verified in the local environment (operator screenshots):**
+
+- Manual run completed successfully, reading six tracker items and reconciling three project-specific tasks.
+- A scheduled-mode test was correctly skipped with the schedule gate off; the owner subsequently enabled the gate.
+- Existing work requiring revision and tasks with unresolved dependencies were held as BLOCKED, with reasons visible in the status output.
+- Local dashboard displayed a current snapshot, zero eligible routes and zero authorized model calls/purchases.
+
+The controller includes scan admission limits, local duplicate protection, a single active scan lease and fail-closed eligibility checks. Scheduled production execution has not yet been confirmed. The monitoring workflow performs no agent calls, Google Sheets writes, purchases, external notifications or product releases.
+
+### Next milestone — controlled agent execution
+
+- [ ] Verify an actual unattended hourly monitoring run.
+- [ ] Implement a bounded dispatcher for eligible, explicitly approved tasks.
+- [ ] Validate dependencies and agent handoffs before execution.
+- [ ] Enforce per-run usage limits, spending authorization and interruption recovery.
+- [ ] Route new work through Argus quality review and Zeus reporting.
+- [ ] Verify end-to-end unattended execution with an owner stop control.
+
+**Operating boundary:** This is an internal prototype, not a production-ready autonomous business. n8n and local services must remain running on the host PC. No product release, autonomous expenditure or external customer activity is authorized by the Operations Pilot.
 
 ## 📚 Technical Skills Demonstrated
 
@@ -175,6 +233,9 @@ The new workflows remain unpublished test prototypes. No autonomous spending, pu
 - Prompt engineering
 - Error handling and troubleshooting
 - System integration testing
+- Python HTTP services, SQLite persistence and local state reconciliation
+- PDF generation, AcroForm validation and content-hash integrity checks
+- Idempotency, scan admission controls and fail-closed workflow design
 - Credential management
 - Technical documentation
 - GitHub version control
@@ -186,17 +247,23 @@ The new workflows remain unpublished test prototypes. No autonomous spending, pu
 
 - [x] Configure local n8n environment
 - [x] Integrate external APIs
-- [x] Develop eight specialized AI agents
+- [x] Develop original eight specialized AI agents
+- [x] Complete ten-role internal planning coordination
 - [x] Connect automated workflows
 - [x] Implement centralized reporting
 - [x] Implement quality decision validation
 - [x] Complete initial end-to-end testing
 - [x] Test bounded revision loop and permanent revision history
 - [x] Verify sequential duplicate protection
-- [ ] Implement concurrent execution protection and recovery
+- [x] Implement single-active-scan and duplicate guards for the Operations Pilot
+- [ ] Implement concurrent agent execution protection and interrupted-task recovery
 - [x] Create workflow backups
-- [ ] Verify scheduled execution reliability
+- [x] Verify read-only manual task scan and local dashboard
+- [x] Enable local hourly monitoring gate
+- [ ] Verify unattended scheduled execution reliability
+- [ ] Implement controlled automatic agent dispatch
 - [x] Develop first business product prototype
+- [x] Generate and validate versioned internal-test fillable PDF product
 - [ ] Implement customer authentication and data isolation
 - [ ] Complete product beta and commercial readiness testing
 - [ ] Implement marketing and sales strategies
@@ -204,7 +271,7 @@ The new workflows remain unpublished test prototypes. No autonomous spending, pu
 
 ## ⚠️ Current Limitations
 
-The system requires a running local n8n environment and is subject to API rate limits. AI-generated recommendations require human review. Production reliability and commercial performance have not yet been established.
+The system requires a running local n8n environment and local Python services for newer workflows, and is subject to API rate limits. AI-generated recommendations require human review. The Operations Pilot is read-only; unattended agent dispatch, comprehensive device testing, production reliability and commercial performance have not yet been established.
 
 ## 📂 Documentation
 
